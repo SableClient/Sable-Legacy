@@ -17,7 +17,7 @@ it('keeps the YouTube search target and preference when client-side embeds are o
   render(
     <Provider store={store}>
       <ScreenSizeProvider value={ScreenSize.Desktop}>
-        <General requestClose={vi.fn()} />
+        <General requestClose={vi.fn<() => void>()} />
       </ScreenSizeProvider>
     </Provider>
   );
