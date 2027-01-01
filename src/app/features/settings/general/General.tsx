@@ -1122,45 +1122,40 @@ function Embeds() {
         switchTitle={clientUrlPreview ? 'Disable client-side embeds' : 'Enable client-side embeds'}
       />
       {clientUrlPreview && (
-        <>
-          <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-            <SettingTile
-              title="Client-side Embeds in Encrypted Rooms"
-              focusId="encrypted-room-embeds"
-              after={
-                <Switch
-                  variant="Primary"
-                  value={encClientUrlPreview}
-                  onChange={setEncClientUrlPreview}
-                  title={
-                    encClientUrlPreview
-                      ? 'Disable client-side embeds in encrypted rooms'
-                      : 'Enable client-side embeds in encrypted rooms'
-                  }
-                />
-              }
-            />
-          </SequenceCard>
-          <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-            <SettingTile
-              title="Embed YouTube Links"
-              focusId="embed-youtube-links"
-              after={
-                <Switch
-                  variant="Primary"
-                  value={clientPreviewYoutube}
-                  onChange={setClientPreviewYoutube}
-                  title={
-                    clientPreviewYoutube
-                      ? 'Disable client-side Youtube video embeds'
-                      : 'Enable client-side Youtube video embeds'
-                  }
-                />
-              }
-            />
-          </SequenceCard>
-        </>
+        <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+          <SettingTile
+            title="Client-side Embeds in Encrypted Rooms"
+            focusId="encrypted-room-embeds"
+            after={
+              <Switch
+                variant="Primary"
+                value={encClientUrlPreview}
+                onChange={setEncClientUrlPreview}
+                title={
+                  encClientUrlPreview
+                    ? 'Disable client-side embeds in encrypted rooms'
+                    : 'Enable client-side embeds in encrypted rooms'
+                }
+              />
+            }
+          />
+        </SequenceCard>
       )}
+      <SettingToggle
+        title="Embed YouTube Links"
+        focusId="embed-youtube-links"
+        description={
+          clientUrlPreview ? undefined : 'Enable Client-side Embeds to use this setting.'
+        }
+        value={clientPreviewYoutube}
+        onChange={setClientPreviewYoutube}
+        disabled={!clientUrlPreview}
+        switchTitle={
+          clientPreviewYoutube
+            ? 'Disable client-side Youtube video embeds'
+            : 'Enable client-side Youtube video embeds'
+        }
+      />
       <SettingToggle
         title="Enable Gif Picker"
         focusId="enable-gif-picker"
